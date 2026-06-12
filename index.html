@@ -5,22 +5,320 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Canada Tension Watch</title>
     <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
         body { font-family: Arial, sans-serif; background: #0f172a; color: #e2e8f0; text-align: center; padding: 20px; }
-        h1 { color: #f87171; }
-        iframe { width: 100%; max-width: 800px; height: 600px; border: none; margin: 20px 0; }
+        h1 { color: #f87171; margin-bottom: 8px; }
+        .subtitle { color: #94a3b8; margin-bottom: 30px; }
+
+        /* ── Media Bias Indicator ── */
+        .bias-section {
+            max-width: 900px;
+            margin: 0 auto 40px;
+            background: #1e293b;
+            border-radius: 12px;
+            padding: 24px;
+            border: 1px solid #334155;
+        }
+        .bias-section h2 {
+            color: #e2e8f0;
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .bias-section .section-sub {
+            color: #64748b;
+            font-size: 0.8rem;
+            margin-bottom: 20px;
+        }
+
+        .bias-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 14px;
+        }
+
+        .bias-card {
+            background: #0f172a;
+            border-radius: 10px;
+            padding: 14px 16px;
+            border: 1px solid #1e3a5f;
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+        }
+        .bias-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 4px; height: 100%;
+            border-radius: 4px 0 0 4px;
+        }
+        .bias-card.push-fear::before   { background: #ef4444; }
+        .bias-card.push-norm::before   { background: #3b82f6; }
+        .bias-card.push-restrict::before { background: #f59e0b; }
+        .bias-card.push-open::before   { background: #10b981; }
+        .bias-card.push-neutral::before { background: #6b7280; }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .card-topic {
+            font-weight: bold;
+            font-size: 0.95rem;
+            color: #e2e8f0;
+        }
+        .card-icon { font-size: 1.3rem; }
+
+        .card-direction {
+            font-size: 0.75rem;
+            font-weight: bold;
+            padding: 2px 8px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+        .push-fear   .card-direction { background: #7f1d1d; color: #fca5a5; }
+        .push-norm   .card-direction { background: #1e3a8a; color: #93c5fd; }
+        .push-restrict .card-direction { background: #78350f; color: #fcd34d; }
+        .push-open   .card-direction { background: #064e3b; color: #6ee7b7; }
+        .push-neutral .card-direction { background: #1f2937; color: #9ca3af; }
+
+        /* intensity bar */
+        .intensity-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.7rem;
+            color: #64748b;
+            margin-bottom: 4px;
+        }
+        .intensity-bar {
+            height: 6px;
+            background: #1e293b;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        .intensity-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 1s ease;
+        }
+        .push-fear   .intensity-fill { background: linear-gradient(90deg, #b91c1c, #ef4444); }
+        .push-norm   .intensity-fill { background: linear-gradient(90deg, #1d4ed8, #3b82f6); }
+        .push-restrict .intensity-fill { background: linear-gradient(90deg, #d97706, #f59e0b); }
+        .push-open   .intensity-fill { background: linear-gradient(90deg, #059669, #10b981); }
+        .push-neutral .intensity-fill { background: linear-gradient(90deg, #4b5563, #6b7280); }
+
+        .card-example {
+            font-size: 0.72rem;
+            color: #64748b;
+            border-top: 1px solid #1e293b;
+            padding-top: 8px;
+            font-style: italic;
+            line-height: 1.4;
+        }
+
+        /* Legend */
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 20px;
+            font-size: 0.72rem;
+            color: #64748b;
+        }
+        .legend-item { display: flex; align-items: center; gap: 5px; }
+        .legend-dot {
+            width: 10px; height: 10px; border-radius: 50%;
+        }
+
+        /* Last updated */
+        .last-updated {
+            font-size: 0.7rem;
+            color: #475569;
+            text-align: right;
+            margin-top: 12px;
+        }
+
+        /* Google Sheet iframe */
+        .sheet-section {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .sheet-section h2 { color: #e2e8f0; margin-bottom: 12px; }
+        iframe { width: 100%; max-width: 860px; height: 600px; border: none; margin: 20px 0; border-radius: 8px; }
+
+        .footer { margin-top: 30px; color: #475569; font-size: 0.8rem; }
     </style>
 </head>
 <body>
     <h1>🇨🇦 Canada Tension Watch</h1>
-    <p>Suivi des signaux de tensions au Canada</p>
-    
-    <h2>Auto Finance Fraud at Ports</h2>
-    
-    <!-- Colle ici ton lien Google Sheet publié -->
-    <iframe src="https://docs.google.com/spreadsheets/d/e/2PACX-1vQPdHT6fpsABZB-BFtCpUAlCs5cZMgYlKaT3HDgGzHV7lNLHxmDlwL-oRvVeXkR5ofbrZ57DkxM0jcT/pubhtml" allowfullscreen></iframe>
-    
-    <p style="margin-top: 30px; color: #94a3b8;">
-        Prototype - Mise à jour automatique via Google Sheets
-    </p>
+    <p class="subtitle">Suivi des signaux de tensions et biais médiatiques au Canada</p>
+
+    <!-- ── INDICATEUR DE BIAIS MÉDIATIQUE ── -->
+    <div class="bias-section">
+        <h2>📡 Indicateur de Biais Médiatique</h2>
+        <p class="section-sub">Direction narrative dominante dans les médias canadiens · Mise à jour manuelle</p>
+
+        <div class="bias-grid" id="biasGrid">
+
+            <div class="bias-card push-fear">
+                <div class="card-header">
+                    <span class="card-topic">Criminalité</span>
+                    <span class="card-icon">🔪</span>
+                </div>
+                <span class="card-direction">↑ Pousse vers la PEUR</span>
+                <div class="intensity-label">
+                    <span>Intensité</span><span>78%</span>
+                </div>
+                <div class="intensity-bar"><div class="intensity-fill" style="width:78%"></div></div>
+                <div class="card-example">
+                    Ex: « Hausse des homicides à Toronto » — accent sur l'insécurité, omission du contexte historique.
+                </div>
+            </div>
+
+            <div class="bias-card push-norm">
+                <div class="card-header">
+                    <span class="card-topic">LGBTQ+</span>
+                    <span class="card-icon">🏳️‍🌈</span>
+                </div>
+                <span class="card-direction">↑ Pousse vers la NORMALISATION</span>
+                <div class="intensity-label">
+                    <span>Intensité</span><span>85%</span>
+                </div>
+                <div class="intensity-bar"><div class="intensity-fill" style="width:85%"></div></div>
+                <div class="card-example">
+                    Ex: Surreprésentation dans les publicités, articles sur les droits trans dans les écoles sans voix contradictoires.
+                </div>
+            </div>
+
+            <div class="bias-card push-open">
+                <div class="card-header">
+                    <span class="card-topic">Immigration</span>
+                    <span class="card-icon">✈️</span>
+                </div>
+                <span class="card-direction">↑ Pousse vers l'OUVERTURE</span>
+                <div class="intensity-label">
+                    <span>Intensité</span><span>70%</span>
+                </div>
+                <div class="intensity-bar"><div class="intensity-fill" style="width:70%"></div></div>
+                <div class="card-example">
+                    Ex: Article sur un immigré refoulé → cadrage victimaire ; chiffres d'intégration positifs en une, négatifs en page 12.
+                </div>
+            </div>
+
+            <div class="bias-card push-fear">
+                <div class="card-header">
+                    <span class="card-topic">Islamophobie / Racisme</span>
+                    <span class="card-icon">⚠️</span>
+                </div>
+                <span class="card-direction">↑ Pousse vers la CULPABILISATION</span>
+                <div class="intensity-label">
+                    <span>Intensité</span><span>65%</span>
+                </div>
+                <div class="intensity-bar"><div class="intensity-fill" style="width:65%"></div></div>
+                <div class="card-example">
+                    Ex: Toute critique des politiques d'immigration recadrée comme « haine ». Utilisation systématique du mot « islamophobie ».
+                </div>
+            </div>
+
+            <div class="bias-card push-restrict">
+                <div class="card-header">
+                    <span class="card-topic">Économie / Logement</span>
+                    <span class="card-icon">🏠</span>
+                </div>
+                <span class="card-direction">↑ Pousse vers l'ANXIÉTÉ</span>
+                <div class="intensity-label">
+                    <span>Intensité</span><span>60%</span>
+                </div>
+                <div class="intensity-bar"><div class="intensity-fill" style="width:60%"></div></div>
+                <div class="card-example">
+                    Ex: Crise du logement couverte sans lien avec les niveaux d'immigration records. Causes structurelles évitées.
+                </div>
+            </div>
+
+            <div class="bias-card push-norm">
+                <div class="card-header">
+                    <span class="card-topic">Identité / Genre</span>
+                    <span class="card-icon">⚧️</span>
+                </div>
+                <span class="card-direction">↑ Pousse vers la DÉCONSTRUCTION</span>
+                <div class="intensity-label">
+                    <span>Intensité</span><span>80%</span>
+                </div>
+                <div class="intensity-bar"><div class="intensity-fill" style="width:80%"></div></div>
+                <div class="card-example">
+                    Ex: Curriculum scolaire sur le genre présenté sans opposition parentale. Pronoms imposés traités comme non-débattables.
+                </div>
+            </div>
+
+            <div class="bias-card push-neutral">
+                <div class="card-header">
+                    <span class="card-topic">Politique fédérale</span>
+                    <span class="card-icon">🗳️</span>
+                </div>
+                <span class="card-direction">→ NEUTRE / Mixte</span>
+                <div class="intensity-label">
+                    <span>Intensité</span><span>40%</span>
+                </div>
+                <div class="intensity-bar"><div class="intensity-fill" style="width:40%"></div></div>
+                <div class="card-example">
+                    Ex: Couverture relativement équilibrée des partis, mais favoritisme libéral perceptible dans le ton éditorial.
+                </div>
+            </div>
+
+            <div class="bias-card push-fear">
+                <div class="card-header">
+                    <span class="card-topic">Santé / Pandémie</span>
+                    <span class="card-icon">💉</span>
+                </div>
+                <span class="card-direction">↑ Pousse vers la CONFORMITÉ</span>
+                <div class="intensity-label">
+                    <span>Intensité</span><span>55%</span>
+                </div>
+                <div class="intensity-bar"><div class="intensity-fill" style="width:55%"></div></div>
+                <div class="card-example">
+                    Ex: Voix dissidentes des médecins marginalisées. Narratif officiel de la santé publique amplifié sans débat contradictoire.
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Légende -->
+        <div class="legend">
+            <div class="legend-item"><div class="legend-dot" style="background:#ef4444"></div> Peur / Culpabilisation</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#3b82f6"></div> Normalisation / Déconstruction</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#f59e0b"></div> Anxiété / Restriction</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#10b981"></div> Ouverture / Inclusivité</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#6b7280"></div> Neutre / Mixte</div>
+        </div>
+
+        <div class="last-updated">Dernière mise à jour : <span id="lastDate">2026-06-12</span> · Source : analyse manuelle CBC, Radio-Canada, Globe & Mail, Le Devoir</div>
+    </div>
+
+    <!-- ── GOOGLE SHEETS ── -->
+    <div class="sheet-section">
+        <h2>Auto Finance Fraud at Ports</h2>
+        <iframe src="https://docs.google.com/spreadsheets/d/e/2PACX-1vQPdHT6fpsABZB-BFtCpUAlCs5cZMgYlKaT3HDgGzHV7lNLHxmDlwL-oRvVeXkR5ofbrZ57DkxM0jcT/pubhtml" allowfullscreen></iframe>
+    </div>
+
+    <p class="footer">Prototype · Mise à jour automatique via Google Sheets · Biais médiatiques mis à jour manuellement</p>
+
+    <script>
+        // Animate bars on load
+        document.addEventListener('DOMContentLoaded', () => {
+            const fills = document.querySelectorAll('.intensity-fill');
+            fills.forEach(el => {
+                const target = el.style.width;
+                el.style.width = '0%';
+                setTimeout(() => { el.style.width = target; }, 200);
+            });
+        });
+    </script>
 </body>
 </html>
